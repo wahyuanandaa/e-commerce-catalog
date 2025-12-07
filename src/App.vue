@@ -1,28 +1,71 @@
-<template>
-  <div id="app">
-    <img alt="Vue logo" src="./assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
-  </div>
-</template>
-
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import CardWrapper from "./components/CardWrapper.vue"
+import ProductView from "./views/Product.vue"
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    HelloWorld
+    CardWrapper,
+    ProductView
+  },
+  data() {
+    return {
+      currentCategory: ""
+    }
+  },
+  computed: {
+    backgroundColor() {
+      if (this.currentCategory === "men's clothing") {
+        return "#D6E6FF"
+      } else if (this.currentCategory === "women's clothing") {
+        return "#FDE2FF"
+      } else {
+        return "#DCDCDC"
+      }
+    }
+  },
+  methods: {
+    updateCategory(category) {
+      this.currentCategory = category
+    }
   }
 }
 </script>
 
+<template>
+  <div id="app">
+    <div class="background" :style="{ backgroundColor: backgroundColor }"></div>
+    <CardWrapper>
+      <ProductView @categoryChanged="updateCategory" />
+    </CardWrapper>
+  </div>
+</template>
 <style>
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70vh;
+  background-image: url("@/assets/images/bg.png");
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
 }
 </style>
